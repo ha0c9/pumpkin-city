@@ -19,6 +19,7 @@ import { Traffic } from '../world/Traffic.js';
 import { GroundMap } from '../nature/GroundMap.js';
 import { Trees } from '../nature/Trees.js';
 import { Animals } from '../nature/Animals.js';
+import { Whirlwinds } from '../world/Whirlwinds.js';
 
 const THREE = window.THREE;
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
@@ -101,6 +102,7 @@ export class App {
     this.trees = new Trees(ctx, this.terrain, this.ground, ctx.mask, [...this.city.treeSpots, ...this.roads.streetTrees]);
     ui.progress(0.82, '小动物入住…'); await nextFrame();
     this.animals = new Animals(ctx, this.terrain, this.ground, ctx.mask, this.water);
+    this.whirlwinds = new Whirlwinds(ctx, { terrain: this.terrain, water: this.water, trees: this.trees });
 
     this.controls = new CameraControls(camera, renderer.domElement, {
       groundHeight: (x, z, nearY) => {
@@ -140,7 +142,7 @@ export class App {
     this.interaction = new Interaction(ctx, { terrain: this.terrain, bridges: this.bridges, water: this.water, controls: this.controls, ui });
     this._labelsAndPlaces();
     chunkStaticInstances(ctx.scene, ctx.pickables, { skip: (o) => o.parent === this.traffic.group });
-    tagWaterLayers(ctx.scene, [this.traffic.group, this.animals.group, this.sky.mesh, this.water.mesh]);
+    tagWaterLayers(ctx.scene, [this.traffic.group, this.animals.group, this.whirlwinds.group, this.sky.mesh, this.water.mesh]);
 
     ui.progress(0.92, '编译着色器…'); await nextFrame();
     this.env.apply(0, true, camera, this.controls.focus);
@@ -245,6 +247,7 @@ export class App {
     this.env.feedRain(this.water, focus);
     this.traffic.update(dt, this.time);
     this.animals.update(dt, this.time);
+    this.whirlwinds.update(dt, focus, ctx.camera);
     const night = u.uNight.value;
     this.furniture.update(this.time, night, focus);
     for (const n of ctx.nightMaterials) {
