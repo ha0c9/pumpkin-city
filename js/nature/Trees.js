@@ -319,6 +319,14 @@ export class Trees {
     for (const isl of terrain.islands) {
       if (FOREST_ISLANDS[isl.id]) this._forest(isl, FOREST_ISLANDS[isl.id], terrain, groundMap, mask, placements);
     }
+    // Coarse tree count per 10 m cell, for effects that want open ground.
+    this._count = new Map();
+    for (const type of ['broadleaf', 'pine', 'palm']) {
+      for (const p of placements[type]) {
+        const k = Math.floor(p.x / 10) * 4096 + Math.floor(p.z / 10);
+        this._count.set(k, (this._count.get(k) || 0) + 1);
+      }
+    }
 
     this.meshes = [];
     const geos = { broadleaf: broadleaf(3), pine: pine(4), palm: palm(5), bush: bush(6) };
@@ -337,6 +345,15 @@ export class Trees {
     rockGeo.computeVertexNormals();
     this._instanced('rock', rockGeo, new THREE.MeshStandardMaterial({ color: 0x8a8378, roughness: 0.9, flatShading: true }), placements.rock, rng, true);
     this.placements = placements;
+  }
+
+  /** Number of trees within roughly r meters of (x, z). */
+  treesNear(x, z, r = 10) {
+    let n = 0;
+    const c = Math.ceil(r / 10);
+    const ix = Math.floor(x / 10), iz = Math.floor(z / 10);
+    for (let i = -c; i <= c; i++) for (let j = -c; j <= c; j++) n += this._count.get((ix + i) * 4096 + iz + j) || 0;
+    return n;
   }
 
   /** Dense mixed woods, thickest (and mostly pine) up the hillsides; palms along the beach. */

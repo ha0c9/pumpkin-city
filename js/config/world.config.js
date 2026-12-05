@@ -120,6 +120,7 @@ export const QUALITY = IS_MOBILE ? {
   // grassCount / grassRadius retired: meadows are the flat terrain color, not blade meshes.
   treeCount: 1500,
   rainCount: 4000,
+  whirlwindParticles: 360,
   carCount: 24,
   groundRes: 900,
   antialias: false,
@@ -135,6 +136,7 @@ export const QUALITY = IS_MOBILE ? {
   // grassCount / grassRadius retired: meadows are the flat terrain color, not blade meshes.
   treeCount: 3600,
   rainCount: 12000,
+  whirlwindParticles: 700,
   carCount: 46,
   groundRes: 1200,
   antialias: true,
