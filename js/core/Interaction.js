@@ -206,8 +206,17 @@ export class Interaction {
     this.ui.labelLayer.appendChild(el);
     const island = cls.includes('island'), minor = cls.includes('minor');
     const priority = island ? 0 : cls.includes('bridge') ? 2 : minor ? 3 : 1;
-    this.labels.push({ el, position: position.clone(), island, minor, priority, w: 0, h: 0, shown: false });
+    const label = { el, position: position.clone(), island, minor, priority, w: 0, h: 0, shown: false, off: false };
+    this.labels.push(label);
     return el;
+  }
+
+  /** A label for something that moves: set `position` each frame and `off` to hide it. */
+  movingLabel(text, sub, cls = '') {
+    this.addLabel(text, sub, new THREE.Vector3(), cls);
+    const label = this.labels[this.labels.length - 1];
+    label.off = true;
+    return label;
   }
 
   setLabelsVisible(v) { this.labelsVisible = v; }
@@ -225,7 +234,7 @@ export class Interaction {
     for (const l of this.labels) {
       v.copy(l.position).project(cam);
       const dist = cam.position.distanceTo(l.position);
-      const ok = visible && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && (l.island ? dist < 2600 && dist > 260 : dist < (l.minor ? 420 : 1100));
+      const ok = visible && !l.off && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && (l.island ? dist < 2600 && dist > 260 : dist < (l.minor ? 420 : 1100));
       if (ok) cands.push({ l, dist, x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h });
       else if (l.shown) { l.el.style.display = 'none'; l.shown = false; }
     }

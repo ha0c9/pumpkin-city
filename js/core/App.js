@@ -141,6 +141,7 @@ export class App {
 
     this.interaction = new Interaction(ctx, { terrain: this.terrain, bridges: this.bridges, water: this.water, controls: this.controls, ui });
     this._labelsAndPlaces();
+    this.whirlwinds.attachLabels(this.interaction);
     chunkStaticInstances(ctx.scene, ctx.pickables, { skip: (o) => o.parent === this.traffic.group });
     tagWaterLayers(ctx.scene, [this.traffic.group, this.animals.group, this.whirlwinds.group, this.sky.mesh, this.water.mesh]);
 

@@ -6,7 +6,7 @@ import { mulberry32, smoothstep, lerp } from '../core/Utils.js';
 import { LAYER_DETAIL } from './Water.js';
 
 const THREE = window.THREE;
-const MAX_ACTIVE = 3;
+const MAX_ACTIVE = 4;
 
 // Shared by funnel and particles so both twist the same way. t: 0 at the base, 1 at the top.
 const SHAPE_GLSL = /* glsl */`
@@ -126,9 +126,9 @@ void main() {
 
 const linear = (hex) => new THREE.Color(hex).convertSRGBToLinear();
 const LOOKS = {
-  sea: { color: linear(0xe4edf2), debris: linear(0xf4fbff), funnel: 0.5, puffs: 1, size: 2.2 },
-  dust: { color: linear(0xc2a47a), debris: linear(0x5b5a2c), funnel: 0.5, puffs: 1.5, size: 2.0 },
-  sand: { color: linear(0xdcc8a0), debris: linear(0x8a7650), funnel: 0.48, puffs: 1.5, size: 1.9 },
+  sea: { color: linear(0xeef4f8), debris: linear(0xffffff), funnel: 0.7, puffs: 1.45, size: 2.9, name: '海上旋风', nameEn: 'Waterspout' },
+  dust: { color: linear(0xb08b5c), debris: linear(0x4f4a24), funnel: 0.72, puffs: 1.9, size: 2.6, name: '尘卷风', nameEn: 'Dust devil' },
+  sand: { color: linear(0xcfb88a), debris: linear(0x7a6644), funnel: 0.7, puffs: 1.9, size: 2.5, name: '尘卷风', nameEn: 'Dust devil' },
 };
 
 export class Whirlwinds {
@@ -139,7 +139,8 @@ export class Whirlwinds {
     this.water = water;
     this.rng = mulberry32(4242);
     this.enabled = true;
-    this.timer = 8 + this.rng() * 12;
+    // The first one shows up soon after the page opens.
+    this.timer = 3 + this.rng() * 3;
     this.group = new THREE.Group();
     this.group.name = 'whirlwinds';
     ctx.scene.add(this.group);
@@ -148,6 +149,11 @@ export class Whirlwinds {
     this._v = new THREE.Vector3();
     this.slots = [];
     for (let i = 0; i < MAX_ACTIVE; i++) this.slots.push(this._slot());
+  }
+
+  /** Floating name tags that follow each whirlwind, so they are easy to spot. */
+  attachLabels(interaction) {
+    for (const s of this.slots) s.label = interaction.movingLabel('旋风', 'Whirlwind');
   }
 
   get active() { return this.slots.filter((s) => s.live); }
@@ -210,23 +216,28 @@ export class Whirlwinds {
     const sea = kind ? kind === 'sea' : h < 0;
     const look = sea ? LOOKS.sea : h < 1.3 ? LOOKS.sand : LOOKS.dust;
     const storm = this.ctx.uniforms.uStorm.value;
-    const H = sea ? lerp(22, 34, rng()) * (1 + storm * 0.4) : lerp(10, 19, rng());
-    const heading = rng() * Math.PI * 2;
+    const H = sea ? lerp(30, 44, rng()) * (1 + storm * 0.35) : lerp(20, 30, rng());
+    const heading = rng() * Math.PI * 2, speed = sea ? lerp(1.2, 3.0, rng()) : lerp(0.7, 1.8, rng());
     Object.assign(slot, {
       live: true, sea, x, z, age: 0,
-      life: lerp(14, 30, rng()), fadeAt: Infinity, H,
-      vx: Math.cos(heading) * lerp(1.2, 3.2, rng()), vz: Math.sin(heading) * lerp(1.2, 3.2, rng()),
+      life: lerp(25, 45, rng()), fadeAt: Infinity, H,
+      vx: Math.cos(heading) * speed, vz: Math.sin(heading) * speed,
       meander: rng() * 10, drops: 0,
     });
     const u = slot.u;
-    u.uR0.value = sea ? lerp(1.0, 1.6, rng()) : lerp(0.6, 1.0, rng());
-    u.uR1.value = sea ? lerp(4, 6.5, rng()) : lerp(3.2, 5.5, rng());
+    u.uR0.value = sea ? lerp(1.6, 2.4, rng()) : lerp(1.2, 1.8, rng());
+    u.uR1.value = lerp(6, 9, rng());
     u.uSpin.value = lerp(2.6, 4.2, rng()) * (rng() < 0.5 ? -1 : 1);
     u.uWob.value = lerp(1.2, 3.0, rng());
     u.uLean.value = lerp(1.5, 5, rng());
     u.uLeanDir.value.set(Math.cos(heading), Math.sin(heading));
     u.uTime.value = rng() * 100;
     slot.look = look;
+    if (slot.label) {
+      slot.label.el.querySelector('span').textContent = look.name;
+      slot.label.el.querySelector('small').textContent = look.nameEn;
+      slot.label.w = 0;
+    }
     slot.partsU.uSize.value = look.size;
     slot.partsU.uDebris.value.copy(look.debris);
     const s = slot.sphere;
@@ -255,25 +266,29 @@ export class Whirlwinds {
     const rng = this.rng, cam = camera.position;
     const fwd = this._v.set(0, 0, -1).applyQuaternion(camera.quaternion);
     const yaw = Math.atan2(fwd.x, fwd.z);
-    const reach = Math.min(320, Math.max(120, cam.distanceTo(focus) * 0.9));
+    const reach = Math.min(220, Math.max(80, cam.distanceTo(focus) * 0.6));
     const p = new THREE.Vector3();
-    for (let k = 0; k < 30; k++) {
-      // Mostly where the camera looks, so a passing whirlwind is actually seen.
-      const a = yaw + (rng() - 0.5) * (k < 20 ? 1.6 : Math.PI * 2);
-      const d = 25 + rng() * reach;
-      const x = focus.x + Math.sin(a) * d, z = focus.z + Math.cos(a) * d;
-      if (Math.hypot(x - cam.x, z - cam.z) < 30) continue;
-      const h = this.terrain.heightAt(x, z);
-      const sea = h < 0;
-      // Wet ground raises no dust, so rain and typhoons leave only the sea ones.
-      if (!sea && rain > 0.3) continue;
-      if (!this._fits(x, z, sea)) continue;
-      if (k < 20) {
-        p.set(x, Math.max(h, 0) + 8, z).project(camera);
-        if (p.z > 1 || Math.abs(p.x) > 0.85 || Math.abs(p.y) > 0.9) continue;
+    // Where the camera looks first, near and then farther out, so a whirlwind is actually seen;
+    // a few tries anywhere around the focus as a last resort.
+    const passes = [[reach, 30, true], [reach * 2, 30, true], [450, 40, true], [reach, 15, false]];
+    for (const [far, tries, inView] of passes) {
+      for (let k = 0; k < tries; k++) {
+        const a = yaw + (rng() - 0.5) * (inView ? 1.4 : Math.PI * 2);
+        const d = 30 + rng() * far;
+        const x = focus.x + Math.sin(a) * d, z = focus.z + Math.cos(a) * d;
+        if (Math.hypot(x - cam.x, z - cam.z) < 30) continue;
+        const h = this.terrain.heightAt(x, z);
+        const sea = h < 0;
+        // Wet ground raises no dust, so rain and typhoons leave only the sea ones.
+        if (!sea && rain > 0.3) continue;
+        if (!this._fits(x, z, sea)) continue;
+        if (inView) {
+          p.set(x, Math.max(h, 0) + 8, z).project(camera);
+          if (p.z > 1 || Math.abs(p.x) > 0.85 || Math.abs(p.y) > 0.9) continue;
+        }
+        if (this.active.some((s) => Math.hypot(s.x - x, s.z - z) < 35)) continue;
+        return this.spawn(x, z, sea ? 'sea' : 'land');
       }
-      if (this.active.some((s) => Math.hypot(s.x - x, s.z - z) < 40)) continue;
-      return this.spawn(x, z, sea ? 'sea' : 'land');
     }
     return null;
   }
@@ -283,11 +298,11 @@ export class Whirlwinds {
     const rain = u.uRain.value, storm = u.uStorm.value;
     if (this.enabled && dt > 0) {
       this.timer -= dt;
-      const cap = storm > 0.5 ? 3 : 2;
+      const cap = storm > 0.5 ? 4 : 3;
       if (this.timer <= 0) {
-        if (this.active.length < cap) this._trySpawn(focus, camera, rain, storm);
-        // Now and then: a typhoon whips them up far more often.
-        this.timer = storm > 0.5 ? lerp(6, 16, this.rng()) : lerp(18, 45, this.rng());
+        const made = this.active.length < cap && this._trySpawn(focus, camera, rain, storm);
+        // A typhoon whips them up far more often; with no spot in view, look again soon.
+        this.timer = made === null ? 2 : storm > 0.5 ? lerp(5, 12, this.rng()) : lerp(8, 18, this.rng());
       }
     }
     // Lit like the scene's other unlit-shaded effects: ambient plus a share of the sun.
@@ -303,12 +318,18 @@ export class Whirlwinds {
       [s.vx, s.vz] = [s.vx * c - s.vz * si, s.vx * si + s.vz * c];
       s.x += s.vx * dt;
       s.z += s.vz * dt;
-      // Dies early when it drifts ashore, out to sea, or into a building.
-      const ashore = s.sea ? this.terrain.heightAt(s.x, s.z) > -0.8 : !this._fits(s.x, s.z, false);
+      // Trees only matter where one starts; once spinning it dies at the water's edge or a building.
+      const h = this.terrain.heightAt(s.x, s.z);
+      const ashore = s.sea ? h > -0.8 : h < 0.5 || this.ctx.mask.hit(s.x, s.z, 3, 'building') !== null;
       if (s.fadeAt === Infinity && (s.age > s.life || ashore)) s.fadeAt = s.age;
       const grow = smoothstep(0, 3.5, s.age);
       const fade = s.fadeAt === Infinity ? 1 : 1 - smoothstep(0, 4, s.age - s.fadeAt);
-      if (fade <= 0) { s.live = false; s.root.visible = false; continue; }
+      if (fade <= 0) {
+        s.live = false;
+        s.root.visible = false;
+        if (s.label) s.label.off = true;
+        continue;
+      }
       const k = grow * fade;
       s.u.uTime.value += dt;
       s.u.uH.value = s.H * (0.25 + 0.75 * grow) * (0.6 + 0.4 * fade);
@@ -318,6 +339,10 @@ export class Whirlwinds {
       s.partsU.uDebris.value.copy(s.look.debris).multiply(light);
       s.partsU.uScale.value = scale;
       this._place(s);
+      if (s.label) {
+        s.label.position.set(s.x, s.root.position.y + s.u.uH.value + 3, s.z);
+        s.label.off = k < 0.3;
+      }
       if (s.sea) {
         // Stir the water: a ring of small disturbances around the base.
         s.drops += dt * 40 * k;
