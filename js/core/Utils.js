@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Shared helpers: seeded randomness, noise, geometry merging, canvas textures.
 export { mulberry32, hashString, valueNoise, fbm, clamp, lerp, smoothstep, distToSegment } from './Noise.js';
 

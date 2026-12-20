@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Procedural islands: terrain mesh with caustics and a baked seabed depth texture.
 // Heights come from IslandField (pure math, also used by tools/check-layout.mjs).
 import { ISLANDS, TERRAIN, WATER, QUALITY, CITY_GROUND } from '../config/world.config.js';

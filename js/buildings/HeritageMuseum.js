@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 世界遗产博物馆 World Heritage Museum — neoclassical colonnade with a glass dome.
 import { registerBuilding } from '../core/Registry.js';
 import { textTexture, mergeSimple } from '../core/Utils.js';

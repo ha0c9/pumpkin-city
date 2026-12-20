@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Road network: carriageways with markings, intersections with zebra crossings, sidewalks,
 // traffic-light positions and road-name signs. Also exposes the node graph used by traffic.
 import { ROADS, ROAD_STYLE } from '../config/city.layout.js';

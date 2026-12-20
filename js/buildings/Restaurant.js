@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南瓜大道意面馆 — two-storey pasta house. Ground and upper floors are dining rooms
 // (tables set for service); a stair against the left wall climbs to the second floor.
 // Built the same way as the other buildings: boxes, canvas signs, shared materials.

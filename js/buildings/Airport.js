@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南瓜机场 — two vaulted glass terminals in a line along the island's long axis.
 // Each is two storeys: doors below, jet bridges off the upper floor, a lift at the west end.
 // A flared control tower stands on the open lawn beside each hall, clear of the doors.

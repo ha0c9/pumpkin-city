@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Places landmark buildings and randomly assigned facilities on city lots.
 import { LANDMARKS, LOTS, RANDOM_FACILITIES } from '../config/city.layout.js';
 import { getBuildingType } from '../core/Registry.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Global world settings. Tweak islands, colors and render quality here.
 
 export const SEA_LEVEL = 0;

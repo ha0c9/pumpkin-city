@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Animated detail-wave slopes baked on the GPU every frame into one tileable RGBA8 texture.
 // Two tiles with different physical sizes: RG = chop (tens of meters .. ~2 m), BA = ripples (~3 m .. ~0.3 m).
 // Every wave uses integer wave numbers (seamless tiling) and the deep-water dispersion relation

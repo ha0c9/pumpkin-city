@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Water surface: GPU ripples + spectrum-based detail normals + planar reflection + screen-space
 // refraction + depth-based color. The dense mesh follows the camera; the ripple simulation follows the focus.
 import { WATER, WAVES, TERRAIN, QUALITY } from '../config/world.config.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Validate js/config/city.layout.js against the island terrain and draw a top-down map.
 // Usage: node tools/check-layout.mjs [out.png]
 import { writeFileSync } from 'fs';

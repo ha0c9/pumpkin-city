@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Bridges between islands: curved, sloped decks between two road ends (see BridgePath.js).
 import { BRIDGES, ROADS, ROAD_STYLE } from '../config/city.layout.js';
 import { roadTexture, paverTexture, concreteTexture } from '../core/Textures.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Registry of building / facility types. Each module calls registerBuilding() once;
 // the city layout refers to types by name, so new assets plug in without touching the engine.
 

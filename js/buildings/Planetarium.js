@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 天文馆 Planetarium — a streamlined silver hall whose west end lifts into a pointed prow, a geodesic dome
 // theater resting on its roof, and a truss sky bridge (廊桥) to a second sphere, the observatory.
 // At night both spheres light up with star maps.

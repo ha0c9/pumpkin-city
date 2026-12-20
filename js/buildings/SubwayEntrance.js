@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南瓜岛地铁 — a glass headhouse. One entrance on each island.
 // The round mark matches the whiteboard: a circle, a line through the middle that
 // runs past the rim, and a downward arrow in the upper half.

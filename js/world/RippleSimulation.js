@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // GPU height-field wave simulation (ping-pong render targets), after evanw/webgl-water.
 // Texture channels: R = height (m), G = vertical velocity, B/A = surface normal x/z.
 const THREE = window.THREE;

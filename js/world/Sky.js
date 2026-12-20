@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Procedural sky dome (gradient, sun, moon, stars, clouds) + PMREM environment map for reflections.
 import { SKY } from '../config/world.config.js';
 import { NOISE_GLSL } from './Terrain.js';

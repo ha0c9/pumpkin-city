@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南瓜公园 Pumpkin Park — an L of three blocks north of 南瓜大道.
 // Northwest (empty lawn) holds the Christmas tree. Southwest and the block north of
 // 愚园路, west of 中山路, were pocket parks. Lights are MeshBasic so they stay warm at noon.

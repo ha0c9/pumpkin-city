@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Approximate GPU memory for the ?perf=1 overlay, plus CPU-image release after upload.
 // Sizes are width * height * bytes-per-pixel * mipmap factor. They match what WebGL stores
 // for these formats; they do not include the browser's MSAA resolve buffer.

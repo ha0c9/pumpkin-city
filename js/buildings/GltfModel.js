@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Generic glTF/GLB building: lets new assets in assets/models/ be placed purely from config.
 // Example LANDMARKS entry:
 //   { type: 'gltf', id: 'lighthouse', name: '灯塔', nameEn: 'Lighthouse', url: 'assets/models/lighthouse.glb',

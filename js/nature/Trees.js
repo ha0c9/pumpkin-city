@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Instanced trees built from alpha-tested leaf cards (broadleaf, pine, palm), bushes and shore rocks.
 import { QUALITY } from '../config/world.config.js';
 import { makeCanvas, canvasTexture, mulberry32, fbm, smoothstep } from '../core/Utils.js';

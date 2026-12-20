@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Occupancy mask: buildings, roads and bridges register footprints so vegetation avoids them.
 // Shapes are bucketed in a coarse grid so the millions of lookups made while baking ground data stay fast.
 const CELL = 32;

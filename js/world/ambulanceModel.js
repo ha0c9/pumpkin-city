@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Shared ambulance: white high-roof van, red stripe, red crosses, twin roof lamps.
 // Local +Z is forward. Traffic instances the geometries; the hospital parks full groups.
 import { makeCanvas, canvasTexture, mergeColored, mergeSimple } from '../core/Utils.js';

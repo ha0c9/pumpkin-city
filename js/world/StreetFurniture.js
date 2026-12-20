@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Street lamps (instanced, glowing at night) and traffic signals.
 import { mergeColored, makeCanvas, canvasTexture, instancedFrom } from '../core/Utils.js';
 import { IS_MOBILE } from '../config/world.config.js';

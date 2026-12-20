@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Baked ground height and grass mask for vegetation placement. The mask stays on the CPU
 // (grassAt) so animals and trees still avoid pavement. Upright blade meshes are gone, so
 // this no longer uploads a GPU texture.

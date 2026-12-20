@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Facade textures and materials shared by building modules.
 import { makeCanvas, canvasTexture, mulberry32 } from '../core/Utils.js';
 import { stoneTexture, brickTexture, concreteTexture, paverTexture } from '../core/Textures.js';

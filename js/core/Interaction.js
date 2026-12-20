@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Picking (click / tap), selection highlight, location marker and floating name labels.
 const THREE = window.THREE;
 

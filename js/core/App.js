@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Application bootstrap: renderer, world assembly, render loop.
 import { QUALITY } from '../config/world.config.js';
 import { OccupancyMask } from './Mask.js';

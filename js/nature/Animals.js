@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Cartoon animals (flat color blocks, readable silhouettes). One shared material and geometry per
 // shape. Only deer and swans cast shadows. userData.parts (legs, neck, wings, tail, feathers,
 // claws, flippers, fluke) stays compatible with update / _animate.

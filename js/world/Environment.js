@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Time of day, weather (sunny / rain / typhoon), lights, fog, lightning and GPU rain particles.
 import { QUALITY, START_TIME, SKY, WATER } from '../config/world.config.js';
 import { smoothstep, lerp, mulberry32 } from '../core/Utils.js';
