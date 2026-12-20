@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Game controller input (Xbox layout, browser "standard" mapping), polled once per frame.
 //
 // Sticks / triggers are written into `controls.pad`; buttons fire on press:

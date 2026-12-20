@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 科技馆 Science & Technology Museum — a mirrored dome theatre floating over a ring hall wrapped in parametric fins,
 // orbited by LED rings, with a rocket and solar trees on the plaza.
 import { registerBuilding } from '../core/Registry.js';

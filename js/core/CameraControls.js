@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Camera controls for orbit and walk modes.
 //
 // Orbit (map-style):

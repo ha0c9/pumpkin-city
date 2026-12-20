@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 海洋博物馆 Ocean Museum — a great ocean liner moored in a reflecting basin; the bow points along local +X.
 import { registerBuilding } from '../core/Registry.js';
 import { textTexture, makeCanvas, canvasTexture } from '../core/Utils.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Small cartoon props for the larger buildings. Porch pieces sit where the street
 // can see them. secretRoom is the other kind: an opaque room with a real door,
 // and the prop tucked into a side alcove so it stays hidden until you walk in.

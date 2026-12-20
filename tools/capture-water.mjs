@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Capture fixed water views (overview, low over-water angles, shoreline) for before/after comparisons.
 // Requires a local server (`npm run serve`) and puppeteer-core with a Chrome binary:
 //   npm i --no-save puppeteer-core && node tools/capture-water.mjs out-dir [http://localhost:8080] [chrome-path]

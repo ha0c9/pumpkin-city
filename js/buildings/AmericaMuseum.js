@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 美国博物馆 Museum of America — Federal-style red brick hall, white Corinthian portico, cupola and steeple.
 import { registerBuilding } from '../core/Registry.js';
 import { textTexture, makeCanvas, canvasTexture, mergeSimple } from '../core/Utils.js';

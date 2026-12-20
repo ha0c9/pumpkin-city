@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 东方明珠 Oriental Pearl Tower — three columns carrying eleven pink "pearls": the big lower sphere, five
 // small spheres, the upper sphere and the space module, topped by an antenna mast. Lights cycle at night.
 import { registerBuilding } from '../core/Registry.js';

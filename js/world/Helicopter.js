@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Medical helicopter. Origin is the bottom of the skids; local +Z is forward.
 import { makeCanvas, canvasTexture } from '../core/Utils.js';
 import { box, mesh } from '../buildings/materials.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 明珠马术训练场 — stable, office and two oval arenas on the south side of 东方明珠岛.
 // Boxes, canvas sign and shared materials, same as the other buildings. Ponies trot the rail.
 import { registerBuilding } from '../core/Registry.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 口袋公园 Pocket park (large lots) and 街角花园 corner garden (small lots): filler for unused lots.
 import { registerBuilding } from '../core/Registry.js';
 import { sharedMaterial, colorMat, box, tiledBox } from './materials.js';

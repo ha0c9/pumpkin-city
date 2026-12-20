@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南湾机械厂 — a small machine works: sawtooth workshop, two-storey office, silos,
 // chimney and a loading dock. Replaces the construction site on the far south island.
 // Same modeling kit as the other buildings (boxes, cylinders, canvas sign, window walls).

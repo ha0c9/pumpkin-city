@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Small whirlwinds that now and then spin up on the sea (misty spouts that stir the water) or on open
 // land (dust devils with leaves), drift with a meander for a while and die out. Fully procedural: each
 // one is a twisting translucent funnel plus spiralling particles, all positioned in the vertex shader.

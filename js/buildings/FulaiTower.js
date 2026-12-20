@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 福来大厦 Fulai Tower — champagne-gold octagonal supertall in three twisting setback tiers, crowned by an
 // open golden cage around a glowing red "福" lantern.
 import { registerBuilding } from '../core/Registry.js';

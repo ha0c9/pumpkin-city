@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Pure island geometry (no THREE / DOM): signed distance coastline, height profile and a baked height grid.
 // Everything that asks "how high is the ground here?" goes through IslandField.heightAt().
 import { fbm, smoothstep, lerp, clamp } from '../core/Noise.js';

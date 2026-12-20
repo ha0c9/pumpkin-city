@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 南瓜岛动物城警察局 — a round sandstone hall with vertical ribs, a grass roof and a glass geodesic dome.
 // The street sign reads 南瓜岛动物城警察局 / Pumpkin Island Zootopia Police Station.
 // The entrance sector is open so the curved reception desk and Officer Clawhauser are visible.

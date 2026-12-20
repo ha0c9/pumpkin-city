@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Pure math helpers (no THREE / DOM), usable from tooling as well as the app.
 
 export function mulberry32(seed) {

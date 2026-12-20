@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 前方学校 — the roadside warning at each end of the block in front of 江苏路第二小学.
 // Same kit as the other signs: a canvas face on a thin board, a steel pole, a concrete foot.
 import { registerBuilding } from '../core/Registry.js';

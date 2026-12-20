@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // City layout: roads, bridges, landmark buildings and random facility lots.
 // Positions are [x, z] in world meters (x = east, z = south). Rotation is around Y; a building's
 // front faces local +Z, so rotation 0 faces +Z (south), PI faces -Z (north), PI/2 faces +X (east),

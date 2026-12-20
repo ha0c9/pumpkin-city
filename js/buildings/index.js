@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Import every building module here so it registers itself.
 // To add a new building: create js/buildings/MyBuilding.js that calls registerBuilding('myType', {...}),
 // import it below, then place it in js/config/city.layout.js (LANDMARKS or RANDOM_FACILITIES).

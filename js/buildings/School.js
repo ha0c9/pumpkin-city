@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 江苏路第二小学 Jiangsu Road No.2 Primary School — L-shaped brick teaching building, clock tower,
 // 200 m running track with football pitch, basketball court, flag plaza, gate with a gatehouse (传达室) and fence.
 // The gate is at local +Z.

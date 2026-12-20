@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 美国大厦 2号楼 America Tower 2 — hotel tower: champagne glass with rounded ends, porte-cochère,
 // sky bar crown with a helipad, and a sky bridge back to tower 1 (spec.skyBridge = span in meters towards -X).
 import { registerBuilding } from '../core/Registry.js';

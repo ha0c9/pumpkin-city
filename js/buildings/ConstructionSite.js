@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 建筑工地 Construction site — hoarding, excavation, a half-built concrete frame with scaffolding,
 // a rotating tower crane, site offices and material piles. Sized to its lot (spec.size).
 import { registerBuilding } from '../core/Registry.js';

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 罗森便利店 Lawson convenience store — white box with the blue LAWSON band, milk-can logo, blue stripes,
 // a glass storefront with visible shelves, and rooftop units.
 import { registerBuilding } from '../core/Registry.js';

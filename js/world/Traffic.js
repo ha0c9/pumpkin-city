@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Cars that drive on the right along the road graph (bridges included), turn on curves through junctions,
 // stop for red lights (shared phase with the signals) and keep a safe gap to the car ahead.
 import { ROAD_STYLE } from '../config/city.layout.js';

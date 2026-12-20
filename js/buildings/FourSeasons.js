@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 四季酒店 Four Seasons — luxury twin towers with a sky bridge, infinity pool and an amusement park
 // (Ferris wheel, carousel, roller coaster) on the front lawn.
 import { registerBuilding } from '../core/Registry.js';

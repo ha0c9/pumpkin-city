@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // Bridge centerline shared by js/world/Bridges.js and tools/check-layout.mjs (pure math, no THREE).
 // A bridge leaves a road end on one island and lands on a road end of another island. Both road ends
 // may be offset sideways and sit on different plateau heights, so the deck is a smooth curve in plan

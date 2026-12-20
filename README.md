@@ -165,3 +165,7 @@ registerBuilding('lighthouse', {
 - [evanw/webgl-water](https://github.com/evanw/webgl-water)：高度场波纹与焦散思路
 - [three.js GPGPU water 示例](https://threejs.org/examples/#webgl_gpgpu_water)
 - three.js r128 `Reflector` / `Refractor` 实现（平面反射与折射的相机镜像方法）
+
+## 许可证
+
+本仓库原创代码以 [MITNC-1.0](LICENSE) 许可，SPDX 标识为 `LicenseRef-MITNC-1.0`。页面通过 CDN 加载的 three.js r128 仍按其自身的 MIT 许可证使用。

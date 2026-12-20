@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // One-time scene preparation that lets three.js skip work it cannot see, without changing the picture.
 //
 // Static instancing: r128 InstancedMesh switches frustum culling off (its bounds are the single source

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
+// Copyright (c) 2026 ha0c9
+
 // 幽灵博物馆 — a gloomy two-storey cabin: porch, balcony, warm windows, dead branches, a swing.
 import { registerBuilding } from '../core/Registry.js';
 import { makeCanvas, canvasTexture, mulberry32 } from '../core/Utils.js';
